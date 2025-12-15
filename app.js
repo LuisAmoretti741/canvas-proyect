@@ -1,5 +1,5 @@
 // NUMERO TOTALE DI FIOCCHI DI NEVE
-const NUM_CONFETTI = 350;
+const NUM_CONFETTI = 360;
 
 // COLORI POSSIBILI DEI FIOCCHI (RGB)
 const COLORS = [
@@ -54,19 +54,6 @@ function drawCircle(x, y, r, style) {
     context.fill();               // riempie il cerchio
 }
 
-// ==================== REQUEST ANIMATION FRAME ====================
-
-// compatibilità cross-browser per animazioni fluide
-window.requestAnimationFrame =
-    window.requestAnimationFrame ||
-    window.webkitRequestAnimationFrame ||
-    window.mozRequestAnimationFrame ||
-    window.oRequestAnimationFrame ||
-    window.msRequestAnimationFrame ||
-    function (callback) {
-        window.setTimeout(callback, 1000 / 60);
-    };
-
 // ==================== CLASSE FIOCCO DI NEVE ====================
 
 class Confetti {
@@ -78,7 +65,7 @@ class Confetti {
         this.style = COLORS[Math.floor(range(0, COLORS.length))];
 
         // crea la stringa rgb base
-        this.rgb = `rgba(${this.style[0]},${this.style[1]},${this.style[2]}`;
+        this.rgb = `rgb(${this.style[0]},${this.style[1]},${this.style[2]}`;
 
         // raggio casuale del fiocco
         this.r = Math.floor(range(1, 4));
